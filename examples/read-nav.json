@@ -1,0 +1,15 @@
+{
+  "name": "read-nav",
+  "title": "读取首页导航",
+  "steps": [
+    {
+      "op": "read",
+      "target": {
+        "kind": "Button",
+        "name": "首页",
+        "class": "Button",
+        "id": ""
+      }
+    }
+  ]
+}

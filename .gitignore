@@ -1,0 +1,26 @@
+/target/
+/dist/
+/data/
+/output/
+# Local QA evidence can include sample paths and machine-specific metadata.
+/reports/
+/.build/
+/design/connect.png
+/design/connect.svg
+/qa/fixtures/
+/CONTEXT.md
+.DS_Store
+__pycache__/
+*.dmg
+*.tar.gz
+*.profraw
+*.app/
+*.pfx
+*.p12
+*.key
+.env*
+*.profdata
+*.pdb
+*.exe
+*.zip
+*.lnk

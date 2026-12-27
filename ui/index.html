@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'nonce-everythingcli-ui'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>everythingcli</title>
+  <style>@@STYLE@@</style>
+</head>
+<body>
+  @@SYMBOLS@@
+  <div class="shell">
+    <aside aria-label="主导航">
+      <div class="brand"><span><svg aria-hidden="true"><use href="#i-terminal"></use></svg></span>everythingcli</div>
+      <nav id="nav"></nav>
+    </aside>
+    <main id="main" tabindex="-1" aria-live="polite"><p>正在打开 everythingcli…</p></main>
+  </div>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <div id="toasts" role="status" aria-live="polite"></div>
+  <div id="wait" class="wait" role="status" hidden></div>
+  <script nonce="everythingcli-ui">@@CODE@@</script>
+</body>
+</html>

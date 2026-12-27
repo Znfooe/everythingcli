@@ -1,0 +1,66 @@
+[package]
+name = "everythingcli"
+build = "packaging/build.rs"
+version = "0.2.0"
+license = "MIT"
+repository = "https://github.com/Znfooe/everythingcli"
+edition = "2024"
+rust-version = "1.92"
+description = "Local, permissioned desktop actions for people and AI clients"
+default-run = "everythingcli"
+
+[features]
+default = ["desktop", "sample"]
+desktop = ["dep:wry", "dep:tao", "dep:rfd", "dep:base64"]
+sample = ["windows/Win32_Graphics_Gdi", "windows/Win32_System_LibraryLoader", "windows/Win32_UI_HiDpi", "windows/Win32_UI_Controls"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+clap = { version = "4.5", features = ["derive"] }
+sha2 = "0.10"
+png = "0.18"
+tempfile = "3"
+base64 = { version = "0.22", optional = true }
+rfd = { version = "0.18", optional = true, default-features = false }
+tao = { version = "0.38", optional = true, default-features = false, features = ["rwh_06"] }
+wry = { version = "0.58", optional = true, default-features = false, features = ["os-webview"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62.2", features = [
+    "Win32_Foundation", "Win32_Security", "Win32_UI_Accessibility",
+    "Win32_System_Com", "Win32_System_Threading", "Win32_System_Variant", "Win32_System_Ole",
+    "Win32_UI_WindowsAndMessaging", "Win32_Storage_FileSystem"
+] }
+[target.'cfg(target_os = "macos")'.dependencies]
+plist = { version = "1.8", default-features = false }
+
+[target.'cfg(target_os = "macos")'.build-dependencies]
+cc = "1"
+
+[dev-dependencies]
+plist = { version = "1.8", default-features = false }
+
+[[bin]]
+name = "everythingcli"
+path = "src/bin/cli.rs"
+
+[[bin]]
+name = "everythingcli-desktop"
+path = "src/bin/desktop.rs"
+required-features = ["desktop"]
+
+[[bin]]
+name = "labeldesk"
+path = "src/bin/labeldesk.rs"
+required-features = ["sample"]
+
+[profile.release]
+strip = "symbols"
+codegen-units = 8
+
+[profile.dev]
+debug = 0
+
+[profile.test]
+debug = 0

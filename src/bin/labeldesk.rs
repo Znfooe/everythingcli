@@ -11,9 +11,13 @@ fn main() {
 
 #[cfg(target_os = "macos")]
 fn main() {
-    #[link(name = "ec_labeldesk", kind = "static")]
+    // The standalone example does not depend on the desktop library. Keep
+    // each native dependency on its own extern block.
     #[link(name = "AppKit", kind = "framework")]
+    unsafe extern "C" {}
     #[link(name = "Foundation", kind = "framework")]
+    unsafe extern "C" {}
+    #[link(name = "ec_labeldesk", kind = "static")]
     unsafe extern "C" {
         fn ec_sample();
     }

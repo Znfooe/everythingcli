@@ -3,15 +3,13 @@
 pub use crate::apple_catalog::inspect;
 use crate::{Error, Result, paths};
 use serde::{Deserialize, Serialize};
+use std::path::{Path, PathBuf};
 #[cfg(windows)]
 use std::{
     ffi::c_void,
+    fs,
     io::{Read, Seek, SeekFrom},
     os::windows::ffi::OsStrExt,
-};
-use std::{
-    fs,
-    path::{Path, PathBuf},
 };
 #[cfg(windows)]
 use windows::{
